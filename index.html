@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroEstate | Premium Farmland & Real Estate</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2><i class="fas fa-tractor"></i> AgroEstate</h2>
+            </div>
+            <div class="nav-menu" id="nav-menu">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#properties" class="nav-link">Properties</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="#services" class="nav-link">Services</a>
+                <a href="#contact" class="nav-link">Contact</a>
+                <div class="nav-auth" id="navAuth">
+                    <a href="login.html" class="nav-link login-btn">Login</a>
+                    <a href="register.html" class="nav-link register-btn">Register</a>
+                </div>
+                <div class="user-menu" id="userMenu" style="display: none;">
+                    <span id="userName"></span>
+                    <div class="user-dropdown">
+                        <a href="#" id="dashboardLink">Dashboard</a>
+                        <a href="#" id="logoutBtn">Logout</a>
+                    </div>
+                </div>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+       <!-- Hero Section with Featured Properties -->
+    <section id="home" class="hero">
+        <div class="hero-background">
+            <div class="hero-overlay"></div>
+        </div>
+        
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Find Your Perfect <span class="highlight">Farmland</span></h1>
+                <h2>Welcome to AgroEstate where fertile land meets profitable farming opportunities</h2>
+                <p>We provide investors, farmers, and agribusiness owners with access to affordable, secure, and productive farmland. Whether you want to farm, invest or build we have the right Property type and support services for you</p>
+                <p>Discover premium agricultural land and real estate properties across the country. Trusted by thousands of investors.</p>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number">500+</span>
+                        <span class="stat-label">Properties</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">$2B+</span>
+                        <span class="stat-label">Invested</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">98%</span>
+                        <span class="stat-label">Success Rate</span>
+                    </div>
+                </div>
+                <div class="hero-buttons">
+                    <button class="btn-primary" onclick="scrollToProperties()">
+                        <i class="fas fa-search"></i> Explore Properties
+                    </button>
+                    <button class="btn-secondary" id="listPropertyBtn">
+                        <i class="fas fa-plus"></i> List Your Property
+                    </button>
+                </div>
+            </div>
+
+            <!-- Featured Properties Slider -->
+            <div class="featured-properties-slider">
+                <div class="slider-header">
+                    <h3>Featured Properties</h3>
+                    <div class="slider-controls">
+                        <button class="slider-btn prev-btn">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <button class="slider-btn next-btn">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="slider-container">
+                    <div class="slider-track" id="sliderTrack">
+                        <!-- Featured properties will be loaded here dynamically -->
+                    </div>
+                </div>
+                
+                <div class="slider-indicators" id="sliderIndicators">
+                    <!-- Indicators will be generated dynamically -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="hero-search">
+            <div class="search-box" id="searchForm">
+                <div class="search-group">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <input type="text" id="searchLocation" placeholder="Search location...">
+                </div>
+                
+                <div class="search-group">
+                    <i class="fas fa-home"></i>
+                    <select id="propertyType">
+                        <option value="">All Types</option>
+                        <option value="farmland">Farmland</option>
+                        <option value="ranch">Ranch</option>
+                        <option value="orchard">Orchard</option>
+                        <option value="vineyard">Vineyard</option>
+                        <option value="dairy">Dairy Farm</option>
+                    </select>
+                </div>
+                <div class="search-group">
+                    <i class="fas fa-dollar-sign"></i>
+                    <input type="number" id="minPrice" placeholder="Min Price">
+                </div>
+                <div class="search-group">
+                    <i class="fas fa-dollar-sign"></i>
+                    <input type="number" id="maxPrice" placeholder="Max Price">
+                </div>
+                <button type="button" class="btn-search" onclick="searchProperties()">
+                    <i class="fas fa-search"></i> Search
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Advanced Filters -->
+    <section class="filters-section">
+        <div class="container">
+            <div class="filters-toggle" onclick="toggleFilters()">
+                <i class="fas fa-filter"></i> Advanced Filters
+                <i class="fas fa-chevron-down" id="filtersArrow"></i>
+            </div>
+            <div class="advanced-filters" id="advancedFilters">
+                <div class="filter-group">
+                    <label>Price Range</label>
+                    <div class="range-inputs">
+                        <input type="number" id="priceMin" placeholder="Min">
+                        <span>-</span>
+                        <input type="number" id="priceMax" placeholder="Max">
+                    </div>
+                </div>
+                <div class="filter-group">
+                    <label>Land Size (Acres)</label>
+                    <div class="range-inputs">
+                        <input type="number" id="sizeMin" placeholder="Min">
+                        <span>-</span>
+                        <input type="number" id="sizeMax" placeholder="Max">
+                    </div>
+                </div>
+                <div class="filter-group">
+                    <label>Property Features</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" name="features" value="irrigation"> Irrigation</label>
+                        <label><input type="checkbox" name="features" value="water_rights"> Water Rights</label>
+                        <label><input type="checkbox" name="features" value="farmhouse"> Farmhouse</label>
+                        <label><input type="checkbox" name="features" value="barn"> Barn</label>
+                    </div>
+                </div>
+                <button class="btn-apply" onclick="applyAdvancedFilters()">Apply Filters</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Properties Section -->
+    <section id="properties" class="properties">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Featured Properties</h2>
+                <div class="view-options">
+                    <button class="view-btn active" onclick="changeView('grid')"><i class="fas fa-th"></i></button>
+                    <button class="view-btn" onclick="changeView('list')"><i class="fas fa-list"></i></button>
+                </div>
+            </div>
+            <div class="properties-container">
+                <div class="properties-grid" id="propertiesView">
+                    <!-- Properties will be loaded dynamically -->
+                </div>
+               <div class="story-content">
+                 <h1 style="text-align: center; color: green;">Property Type</h1>
+                <h3 style="font-style: inherit; color: inherit;">We offer different farmland and estate options to suit your needs:</h3>
+                <ul style="font-style: inherit;">
+                    <li>Crop Farmland - For maize, cassava, rice, vegetables, and cash crops.</li>
+                    <li>Livestock Farmland - Suitable for cattle, poultry, piggery, and fish farming.</li>
+                    <li>Residential Farm Plots - Farm and live in the same location.</li>
+                    <li>Commercial Agro Estates - Large-scale land allocations for agribusiness investors.</li>
+                </ul>
+               </div>
+               
+                <div class="loading-spinner" id="loadingSpinner">
+                    <i class="fas fa-spinner fa-spin"></i> Loading properties...
+                </div>
+            </div>
+            <div class="pagination" id="pagination">
+                <!-- Pagination will be generated here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2 class="section-title">Our Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <i class="fas fa-hands-helping"></i>
+                    <h3>Land Management</h3>
+                    <h4>At Green Acres Agro Estate, we don`t just sell land - we provide full agricultural support:</h4>
+                    <p>Farm Management - We manage and cultivate your land for you.</p>
+                    <p>Land Clearing & Preparation - Ready-to-use farmland for immediate farming.</p>
+                    <p>Survey & Documentation - Verified and secure land ownership.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-search-dollar"></i>
+                    <h3>Property Valuation</h3>
+                    <p>Professional farmland assessment and market analysis.</p>
+                    <p>Agro Consultancy & Training - Expert guidance for new and existing farmers.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-handshake"></i>
+                    <h3>Land Acquisition</h3>
+                    <p>Find and acquire the perfect agricultural property.</p>
+                    <p>Warehouse & Storage - Facilities for preserving your produce.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Investment Consulting</h3>
+                    <p>Expert advice on farmland investment opportunities.</p>
+                    <p>Export Opportunities - Connect your farm produce to international buyers.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-tractor"></i> AgroEstate</h3>
+                    <p>Your trusted partner in farmland and real estate investments.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <a href="#home">Home</a>
+                    <a href="#properties">Properties</a>
+                    <a href="#about">About</a>
+                    <a href="#contact">Contact</a>
+                </div>
+                <div class="footer-section" id="contact">
+                    <h4>Contact Info</h4>
+                    <p><i class="fas fa-phone"></i> +234</p>
+                    <p><i class="fas fa-envelope"></i> info@agroestate.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Farm Road, Agriculture City</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 AgroEstate. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Property Modal -->
+    <div id="propertyModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

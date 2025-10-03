@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | AgroEstate</title>
+    <link rel="stylesheet" href="checkout.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="checkout-container">
+        <div class="checkout-header">
+            <a href="index.html" class="back-link">
+                <i class="fas fa-arrow-left"></i> Back to Properties
+            </a>
+            <h1>Complete Your Purchase</h1>
+        </div>
+
+        <div class="checkout-content">
+            <div class="checkout-main">
+                <div class="checkout-steps">
+                    <div class="step active" data-step="1">
+                        <span class="step-number">1</span>
+                        <span class="step-label">Property Details</span>
+                    </div>
+                    <div class="step" data-step="2">
+                        <span class="step-number">2</span>
+                        <span class="step-label">Payment Method</span>
+                    </div>
+                    <div class="step" data-step="3">
+                        <span class="step-number">3</span>
+                        <span class="step-label">Confirmation</span>
+                    </div>
+                </div>
+
+                <!-- Step 1: Property Details -->
+                <div class="checkout-step active" id="step1">
+                    <h2>Property Details</h2>
+                    <div id="propertySummary" class="property-summary">
+                        <!-- Property details will be loaded here -->
+                    </div>
+                    <div class="step-actions">
+                        <button class="btn-next" onclick="nextStep(2)">Continue to Payment</button>
+                    </div>
+                </div>
+
+                <!-- Step 2: Payment Method -->
+                <div class="checkout-step" id="step2">
+                    <h2>Payment Method</h2>
+                    <div class="payment-methods">
+                        <div class="payment-method active" data-method="card">
+                            <i class="fas fa-credit-card"></i>
+                            <span>Credit/Debit Card</span>
+                        </div>
+                        <div class="payment-method" data-method="paypal">
+                            <i class="fab fa-paypal"></i>
+                            <span>PayPal</span>
+                        </div>
+                        <div class="payment-method" data-method="bank">
+                            <i class="fas fa-university"></i>
+                            <span>Bank Transfer</span>
+                        </div>
+                    </div>
+
+                    <div class="payment-form" id="cardForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="cardNumber">Card Number</label>
+                                <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="cardName">Name on Card</label>
+                                <input type="text" id="cardName" placeholder="John Doe">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="expiryDate">Expiry Date</label>
+                                <input type="text" id="expiryDate" placeholder="MM/YY" maxlength="5">
+                            </div>
+                            <div class="form-group">
+                                <label for="cvv">CVV</label>
+                                <input type="text" id="cvv" placeholder="123" maxlength="3">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="step-actions">
+                        <button class="btn-prev" onclick="prevStep(1)">Back</button>
+                        <button class="btn-next" onclick="processPayment()">Complete Payment</button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Confirmation -->
+                <div class="checkout-step" id="step3">
+                    <div class="confirmation-content">
+                        <div class="success-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <h2>Payment Successful!</h2>
+                        <p>Your property purchase has been completed successfully.</p>
+                        <div class="confirmation-details">
+                            <div class="detail-item">
+                                <span>Transaction ID:</span>
+                                <span id="transactionId">-</span>
+                            </div>
+                            <div class="detail-item">
+                                <span>Property:</span>
+                                <span id="confirmedProperty">-</span>
+                            </div>
+                            <div class="detail-item">
+                                <span>Amount Paid:</span>
+                                <span id="confirmedAmount">-</span>
+                            </div>
+                            <div class="detail-item">
+                                <span>Date:</span>
+                                <span id="transactionDate">-</span>
+                            </div>
+                        </div>
+                        <div class="confirmation-actions">
+                            <button class="btn-primary" onclick="goToDashboard()">View in Dashboard</button>
+                            <button class="btn-secondary" onclick="goToProperties()">Browse More Properties</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="checkout-sidebar">
+                <div class="order-summary">
+                    <h3>Order Summary</h3>
+                    <div class="summary-item">
+                        <span>Property Price:</span>
+                        <span id="summaryPrice">-</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Transaction Fee:</span>
+                        <span id="summaryFee">-</span>
+                    </div>
+                    <div class="summary-item total">
+                        <span>Total Amount:</span>
+                        <span id="summaryTotal">-</span>
+                    </div>
+                </div>
+
+                <div class="support-info">
+                    <h4>Need Help?</h4>
+                    <p><i class="fas fa-phone"></i> +234</p>
+                    <p><i class="fas fa-envelope"></i> support@agroestate.com</p>
+                    <p>Our support team is available 24/7 to assist you.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="checkout.js"></script>
+</body>
+</html>
